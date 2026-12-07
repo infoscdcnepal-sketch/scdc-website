@@ -118,6 +118,7 @@ export function ContactForm() {
             <option value="shop-drawings">{t('services.shop')}</option>
             <option value="structural-drawings">{t('services.structural')}</option>
             <option value="bim-modeling">{t('services.bim')}</option>
+            <option value="automation">{t('services.automation')}</option>
             <option value="general">{t('services.general')}</option>
           </Select>
           {fieldError('service')}

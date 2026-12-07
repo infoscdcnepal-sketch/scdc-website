@@ -3,13 +3,124 @@
 @tailwind utilities;
 
 :root {
-  scroll-behavior: smooth;
+  --nav: 72px;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --nav: 60px;
+  }
+}
+
+html {
+  scroll-padding-top: var(--nav);
+}
+
+body {
+  @apply bg-white text-ink font-body antialiased;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-heading text-ink;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid #157e58;
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* One page width and gutter for header, sections and footer. */
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-10;
+  }
+
+  /* Type scale */
+  .t-h1 {
+    @apply text-[2.375rem] leading-[1.1] sm:text-5xl lg:text-[4rem];
+    letter-spacing: -0.025em;
+  }
+  .t-h1-page {
+    @apply text-4xl leading-[1.12] sm:text-5xl;
+    letter-spacing: -0.02em;
+  }
+  .t-h2 {
+    @apply text-3xl leading-[1.15] sm:text-[2.5rem];
+    letter-spacing: -0.02em;
+  }
+  .t-lead {
+    @apply text-lg leading-relaxed text-ink-muted sm:text-xl;
+  }
+
+  /* Buttons: one filled primary, one outlined secondary. */
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded px-6 text-base font-medium transition-colors duration-150;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-hover;
+  }
+  .btn-secondary {
+    @apply border border-ink/25 bg-white text-ink hover:border-ink;
+  }
+  .btn-on-dark {
+    @apply border border-white/40 text-white hover:border-white;
+  }
+
+  /* Flat card: ground plus one hairline, no shadow. */
+  .card {
+    @apply rounded-md border border-line bg-white;
+  }
+  a.card,
+  .card-link {
+    @apply transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-ink/40;
+  }
+
+  /* Inner-page header */
+  .page-hero {
+    @apply border-b border-line bg-surface;
+    padding-top: calc(var(--nav) + 4rem);
+    padding-bottom: 4rem;
+  }
+}
+
+/* ── Japanese ──────────────────────────────────────────────────────── */
+html[lang='ja'] body {
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+
+html[lang='ja'] h1,
+html[lang='ja'] h2,
+html[lang='ja'] h3,
+html[lang='ja'] h4 {
+  letter-spacing: 0;
+  line-height: 1.4;
+  /* Japanese has no word spaces: break at phrase boundaries where supported. */
+  word-break: auto-phrase;
+}
+
+html[lang='ja'] .t-h1 {
+  @apply text-[2rem] leading-[1.35] sm:text-[2.75rem] lg:text-[3.25rem];
+  letter-spacing: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -17,76 +128,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-body {
-  @apply bg-surface text-ink font-body antialiased;
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-h1, h2, h3, h4 {
-  @apply font-heading;
-}
-
-/* Blueprint grid overlay used in hero / dark CTA sections */
-.blueprint-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-:focus-visible {
-  outline: 2px solid #2db389;
-  outline-offset: 2px;
-}
-
-/* ── Locale-specific fonts ─────────────────────────────────────────── */
-
-/* Japanese — Noto Sans JP */
-html[lang="ja"] body {
-  font-family: var(--font-noto-jp), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
-  font-size: 15px;       /* slightly tighter base — JP glyphs read well at 15 */
-  font-weight: 400;
-  line-height: 1.85;     /* Japanese needs more breathing room between lines  */
-  letter-spacing: 0.02em;
-}
-
-html[lang="ja"] h1,
-html[lang="ja"] h2,
-html[lang="ja"] h3,
-html[lang="ja"] h4 {
-  font-family: var(--font-noto-jp), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-}
-
-html[lang="ja"] p,
-html[lang="ja"] li,
-html[lang="ja"] span,
-html[lang="ja"] label,
-html[lang="ja"] td,
-html[lang="ja"] th {
-  font-family: var(--font-noto-jp), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
-  font-weight: 400;
-}
-
-html[lang="ja"] strong,
-html[lang="ja"] b {
-  font-weight: 700;
-}
-
-html[lang="ja"] nav a,
-html[lang="ja"] button {
-  font-family: var(--font-noto-jp), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-}
-
-/* English — Times New Roman */
-html[lang="en"] body,
-html[lang="en"] * {
-  font-family: 'Times New Roman', Times, Georgia, serif !important;
 }

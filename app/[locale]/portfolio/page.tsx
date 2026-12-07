@@ -51,23 +51,23 @@ function PortfolioContent() {
 
   return (
     <>
-      <section className="bg-hero-gradient pb-20 pt-44 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="page-hero">
+        <div className="wrap">
           <FadeIn>
-            <h1 className="font-heading text-4xl font-bold uppercase tracking-wide sm:text-5xl">
+            <h1 className="t-h1-page max-w-4xl">
               {t('title')}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-white/80">{t('subtitle')}</p>
+            <p className="t-lead mt-5 max-w-2xl">{t('subtitle')}</p>
           </FadeIn>
         </div>
       </section>
 
-      <div className="mx-auto -mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+      <div className="wrap pt-12 lg:pt-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {stats.map((key, i) => (
             <FadeIn key={key} delay={i * 0.08}>
-              <div className="rounded-2xl bg-white p-6 text-center shadow-card">
-                <p className="font-heading text-xl font-bold text-navy sm:text-2xl">
+              <div className="border-t border-ink/20 pt-4">
+                <p className="text-xl font-medium text-ink sm:text-2xl">
                   {t(key)}
                 </p>
               </div>

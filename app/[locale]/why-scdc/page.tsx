@@ -51,23 +51,23 @@ function WhyContent() {
 
   return (
     <>
-      <section className="bg-hero-gradient pb-20 pt-44 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="page-hero">
+        <div className="wrap">
           <FadeIn>
-            <h1 className="font-heading text-4xl font-bold uppercase tracking-wide sm:text-5xl">
+            <h1 className="t-h1-page max-w-4xl">
               {t('pageTitle')}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-white/80">{t('subtitle')}</p>
+            <p className="t-lead mt-5 max-w-2xl">{t('subtitle')}</p>
           </FadeIn>
         </div>
       </section>
 
-      <div className="relative z-10 mx-auto -mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="wrap pt-12 lg:pt-16">
         <StatsBar />
       </div>
 
       <Section>
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2">
           {([1, 2, 3, 4] as const).map((i) => (
             <FadeIn key={i} delay={(i % 2) * 0.1}>
               <ReasonCard index={i} />
@@ -77,13 +77,13 @@ function WhyContent() {
       </Section>
 
       {/* Honest client relationships statement */}
-      <Section className="bg-white">
+      <Section className="bg-surface">
         <FadeIn>
           <SectionHeading title={t('voicesTitle')} />
         </FadeIn>
         <FadeIn delay={0.1}>
-          <div className="mx-auto max-w-3xl rounded-2xl border border-teal/30 bg-teal-light p-10 text-center">
-            <p className="text-lg leading-relaxed text-navy">
+          <div className="max-w-3xl border-l-2 border-accent pl-6">
+            <p className="text-lg leading-relaxed text-ink">
               {t('honestNote')}
             </p>
           </div>

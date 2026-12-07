@@ -5,7 +5,7 @@
     "getQuote": "Get a Quote",
     "contactUs": "Contact Us",
     "months": "{count} months",
-    "engineeringFirm": "DESIGN PARTNER"
+    "engineeringFirm": "Design Partner"
   },
   "nav": {
     "services": "Services",
@@ -84,7 +84,7 @@
   },
   "servicesOverview": {
     "title": "Our BIM-Powered Services",
-    "subtitle": "Three core services covering the full path from structural design to fabrication."
+    "subtitle": "Three drawing services, plus automation tools built for steel detailing work."
   },
   "services": {
     "indexTitle": "Our Services — Steel, Structural & BIM",
@@ -128,6 +128,75 @@
         "4": "Navisworks (Clash Detection)"
       },
       "imageAlt": "BIM model of a steel structure in Tekla Structures"
+    },
+    "automation": {
+      "title": "Automation & Custom Tool Development",
+      "lead": "We build tools that take repetitive work out of steel detailing: inside Tekla Structures and AutoCAD, and around them in Python and Excel.",
+      "cardLabel": "Also from SCDC",
+      "cardBody": "Custom tools for modelling, detailing, drawing production, lists, checking and data conversion, built by a team that does the drawing work itself.",
+      "areasTitle": "What we build",
+      "areas": {
+        "1": {
+          "title": "Steel detailing tools",
+          "desc": "Routines for the detailing steps your team repeats on every job, set up to follow your standard details."
+        },
+        "2": {
+          "title": "3D modelling tools",
+          "desc": "Plugins and components that speed up modelling work in Tekla Structures."
+        },
+        "3": {
+          "title": "Drawing production tools",
+          "desc": "Help with sheet set-up, dimensioning, numbering and batch output of drawings."
+        },
+        "4": {
+          "title": "Lists and reports",
+          "desc": "Drawing lists, material and bolt lists, and quantity outputs generated from model or drawing data."
+        },
+        "5": {
+          "title": "Checking tools",
+          "desc": "Comparisons between model and drawings, or between drawing revisions, that point your checker to what changed."
+        },
+        "6": {
+          "title": "Data conversion",
+          "desc": "Moving and cleaning data between formats such as IFC, DXF, DWG and Excel."
+        },
+        "7": {
+          "title": "Project management tools",
+          "desc": "Trackers for drawing status, queries and revisions, so progress is visible to both sides."
+        }
+      },
+      "techTitle": "Technologies we work with",
+      "tech": {
+        "1": "Tekla Open API / C#",
+        "2": "AutoLISP / AutoCAD",
+        "3": "Python",
+        "4": "Excel / VBA",
+        "5": "AI-assisted features"
+      },
+      "experienceTitle": "Our experience",
+      "experience": "We have built automation tools for client projects. The details are covered by confidentiality agreements, so we do not publish them here. We are glad to describe the kinds of tools we have built when we talk.",
+      "processTitle": "How a tool project runs",
+      "steps": {
+        "1": {
+          "title": "You describe the task",
+          "desc": "Tell us which step costs your team time, and share sample data if you can."
+        },
+        "2": {
+          "title": "We confirm scope",
+          "desc": "We reply with what is feasible, what the tool will and will not do, and a schedule."
+        },
+        "3": {
+          "title": "We build and test",
+          "desc": "The tool is developed and tested against your sample data and standards."
+        },
+        "4": {
+          "title": "Handover",
+          "desc": "You receive the tool with instructions, and we stay available for fixes and changes."
+        }
+      },
+      "note": "Tools support your team’s work. Their output should still go through your own checking process, and engineering decisions remain with your responsible engineer.",
+      "ctaTitle": "Have a task you would like to automate?",
+      "ctaBody": "Describe it in a few lines. We will reply within one business day."
     }
   },
   "industries": {
@@ -354,6 +423,7 @@
         "shop": "Steel Shop Drawings",
         "structural": "Structural Drawing Support",
         "bim": "BIM Modeling",
+        "automation": "Automation & Custom Tools",
         "general": "General Inquiry"
       },
       "errors": {
@@ -390,7 +460,8 @@
       "portfolio": "Portfolio",
       "plans": "Service Plans",
       "workflow": "Workflow",
-      "contact": "Contact Us"
+      "contact": "Contact Us",
+      "automation": "Automation Tools"
     },
     "rights": "© 2026 Shree Chhatradevi Design & Consultants (S.C.D.C.). All Rights Reserved."
   },
@@ -438,6 +509,10 @@
     "contact": {
       "title": "Contact SCDC — Steel Drawing Outsourcing Inquiry",
       "description": "Tell us about your project. SCDC responds to all steel shop drawing, structural drawing and BIM inquiries within one business day."
+    },
+    "automation": {
+      "title": "Steel Detailing Automation & Custom Tools | SCDC",
+      "description": "Custom automation tools for steel detailing: Tekla Open API and C#, AutoLISP, Python and Excel. Modelling, drawing production, lists, checking and data conversion."
     }
   }
 }

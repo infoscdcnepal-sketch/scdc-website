@@ -1,43 +1,26 @@
 import { useTranslations } from 'next-intl';
-import { Clock, Ruler } from 'lucide-react';
-import {
-  structureBadgeClasses,
-  structureLabels,
-  type Project,
-} from '@/lib/projects';
-import { cn } from '@/lib/utils';
+import { structureLabels, type Project } from '@/lib/projects';
 
 export function ProjectCard({ project }: { project: Project }) {
   const t = useTranslations('portfolio');
   const tc = useTranslations('common');
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl bg-white p-7 shadow-card transition-all duration-300 hover:scale-105 hover:shadow-card-hover">
-      <div className="flex items-center justify-between">
-        <span
-          className={cn(
-            'rounded-full px-3 py-1 text-xs font-bold',
-            structureBadgeClasses[project.structure]
-          )}
-        >
+    <article className="card flex h-full flex-col p-6 lg:p-8">
+      <p className="flex items-center justify-between gap-4 text-sm text-ink-muted">
+        <span className="rounded border border-line px-2 py-0.5 font-medium text-ink">
           {structureLabels[project.structure]}
         </span>
-        <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          {t(`projects.${project.id}.type`)}
-        </span>
-      </div>
-      <h3 className="mt-5 text-lg font-bold text-navy">
-        {t(`projects.${project.id}.title`)}
-      </h3>
-      <dl className="mt-4 flex-1 space-y-2 text-sm text-ink-muted">
-        <div className="flex items-start gap-2">
-          <dt className="sr-only">{t('scopeLabel')}</dt>
-          <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+        <span>{t(`projects.${project.id}.type`)}</span>
+      </p>
+      <h3 className="mt-5 text-xl">{t(`projects.${project.id}.title`)}</h3>
+      <dl className="mt-5 flex-1 space-y-3 border-t border-line pt-5 text-sm">
+        <div className="grid grid-cols-[5.5rem_1fr] gap-3">
+          <dt className="text-ink-muted">{t('scopeLabel')}</dt>
           <dd>{t(`projects.${project.id}.scope`)}</dd>
         </div>
-        <div className="flex items-center gap-2">
-          <dt className="sr-only">{t('durationLabel')}</dt>
-          <Clock className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+        <div className="grid grid-cols-[5.5rem_1fr] gap-3">
+          <dt className="text-ink-muted">{t('durationLabel')}</dt>
           <dd>{tc('months', { count: project.durationMonths })}</dd>
         </div>
       </dl>
