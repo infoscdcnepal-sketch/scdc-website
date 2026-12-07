@@ -37,7 +37,7 @@ export function buildMetadata({
       title,
       description,
       url: canonical,
-      siteName: site.legalName,
+      siteName: site.name,
       locale: locale === 'ja' ? 'ja_JP' : 'en_US',
       type: 'website',
       images: [{ url: `${site.url}/og-image.png`, width: 1200, height: 630 }],

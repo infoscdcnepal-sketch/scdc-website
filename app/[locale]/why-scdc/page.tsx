@@ -5,7 +5,7 @@ import { Section, SectionHeading } from '@/components/section';
 import { FadeIn } from '@/components/fade-in';
 import { StatsBar } from '@/components/stats-bar';
 import { ReasonCard } from '@/components/reason-card';
-import { JsonLd, breadcrumbSchema, faqSchema } from '@/lib/schema';
+import { JsonLd, breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({
@@ -28,17 +28,13 @@ export default async function WhyScdcPage({
   params: { locale: string };
 }) {
   unstable_setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: 'why.faq' });
-  const faqItems = [1, 2, 3, 4].map((i) => ({
-    question: t(`${i}.q`),
-    answer: t(`${i}.a`),
-  }));
 
+  // FAQPage schema removed: the FAQ is not rendered on this page, and structured
+  // data must match visible content. Re-add together with a visible FAQ section.
   return (
     <>
       <JsonLd
         data={[
-          faqSchema(faqItems),
           breadcrumbSchema(locale, [
             { name: 'Home', path: '' },
             { name: 'Why SCDC', path: '/why-scdc' },

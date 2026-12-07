@@ -20,7 +20,7 @@
   },
   "hero": {
     "headline": "Steel Shop Drawings & BIM Outsourcing — Built for Japan's Standards",
-    "subheadline": "SCDC is a Nepal-based structural engineering firm delivering JASS 6-compliant steel shop drawings, structural drawing support, and BIM services — trusted by clients in Japan, Australia, Europe, and the USA.",
+    "subheadline": "SCDC is a Nepal-based engineering production partner providing steel shop drawings, structural drawing support, and BIM modelling for fabricators and engineering companies in Japan and other international markets.",
     "ctaPrimary": "View Service Plans",
     "ctaSecondary": "Contact Us",
     "supportNote": "We provide steel and structural drawing support under the direction of the responsible licensed engineer or fabricator."
@@ -28,12 +28,12 @@
   "stats": {
     "projects": "Projects Completed",
     "projectsValue": "30+",
-    "satisfaction": "Full Proficiency",
-    "satisfactionValue": "English",
-    "structures": "Structures Certified",
+    "satisfaction": "Working Languages",
+    "satisfactionValue": "EN / JA",
+    "structures": "Structures in Use",
     "structuresValue": "Tekla",
-    "response": "Delivery Start",
-    "responseValue": "48h"
+    "response": "Reply to Inquiries",
+    "responseValue": "1 Business Day"
   },
   "why": {
     "homeTitle": "Why Leading Firms Choose SCDC",
@@ -41,9 +41,9 @@
     "subtitle": "Deep technical expertise and real-world construction knowledge — delivered with precision.",
     "reasons": {
       "1": {
-        "tag": "JASS 6 Compliant",
-        "title": "Shop Drawings Aligned with JASS 6 Standards",
-        "body": "All our shop drawings are prepared in strict accordance with JASS 6 (Japanese Architectural Standard Specification), ensuring compliance with Japanese industry standards and reliable quality for fabrication and construction."
+        "tag": "Japanese Practice",
+        "title": "Shop Drawings Prepared to Your Standards",
+        "body": "We prepare shop drawings according to your standard details, drawing rules, and the project specification, with reference to JASS 6 (the AIJ standard specification for steel work) where the project calls for it. Conformity of the fabricated work is confirmed by the fabricator and the responsible engineer."
       },
       "2": {
         "tag": "Technical Expertise",
@@ -62,24 +62,10 @@
       }
     },
     "voicesTitle": "Client Relationships",
-    "voices": {
-      "1": {
-        "quote": "Their drawings arrived fabrication-ready and required almost no rework. Communication in Japanese was smooth throughout the project.",
-        "source": "Steel Fabricator, Kanto Region"
-      },
-      "2": {
-        "quote": "SCDC's connection detail proposals saved our engineers significant review time. They understand constructability, not just drafting.",
-        "source": "Structural Design Office, Tokyo"
-      },
-      "3": {
-        "quote": "We rely on their Tekla models for clash-free coordination across disciplines. Deadlines were met on every milestone.",
-        "source": "BIM Consultancy, Australia"
-      }
-    },
     "faq": {
       "1": {
-        "q": "Are SCDC's shop drawings compliant with Japanese standards?",
-        "a": "Yes. All shop drawings are prepared in strict accordance with JASS 6, the Japanese Architectural Standard Specification for steel construction, ensuring fabrication-ready quality for the Japanese market."
+        "q": "Can SCDC work to Japanese drawing standards?",
+        "a": "We prepare drawings to your standard details, drawing rules, and the project specification, referring to JASS 6 where the project calls for it. Final approval remains with the fabricator and the responsible engineer."
       },
       "2": {
         "q": "Which BIM software does SCDC use?",
@@ -87,7 +73,7 @@
       },
       "3": {
         "q": "Where is SCDC located and which markets do you serve?",
-        "a": "SCDC is based in Nepal and operates remotely for clients in Japan, Australia, Europe, and the USA."
+        "a": "SCDC is based in Nepal and works remotely with clients in Japan and other international markets."
       },
       "4": {
         "q": "How quickly does SCDC respond to inquiries?",
@@ -105,12 +91,12 @@
     "indexSubtitle": "From structural drawing support to fabrication-ready shop drawings and full BIM coordination.",
     "deliverablesTitle": "Deliverables",
     "softwareTitle": "Software Expertise",
-    "jassBadge": "JASS 6 Compliant — 日本建築学会建築工事標準仕様書",
+    "jassBadge": "Prepared to your standard details and project specification",
     "ctaTitle": "Have a project in mind?",
     "ctaBody": "Send us your drawings and requirements — we'll respond within one business day.",
     "shopDrawings": {
       "title": "Steel Shop Drawing Outsourcing",
-      "description": "We provide complete steel shop drawing outsourcing based on architectural and structural drawings. Our deliverables include general arrangement drawings, detail drawings, and single-part drawings — all prepared in strict compliance with JASS 6 and Japanese fabrication standards.",
+      "description": "We provide complete steel shop drawing outsourcing based on architectural and structural drawings. Our deliverables include general arrangement drawings, detail drawings, and single-part drawings, prepared to your standard details and the project specification.",
       "deliverables": {
         "1": "General Arrangement Drawings",
         "2": "Detail Drawings",
@@ -159,7 +145,7 @@
   },
   "portfolioCta": {
     "title": "Selected Work",
-    "subtitle": "30+ projects delivered across four structure types and eight industries."
+    "subtitle": "Examples of the building types and scopes we have supported."
   },
   "workflowCta": {
     "title": "See How We Work",
@@ -171,7 +157,7 @@
     "subtitle": "A selection of projects across structure types and industries.",
     "filterAll": "All",
     "statsProjects": "30+ Projects",
-    "statsStructures": "4 Structure Types",
+    "statsStructures": "3 Structure Types",
     "statsIndustries": "8 Industries",
     "statsSatisfaction": "",
     "scopeLabel": "Scope",
@@ -253,7 +239,7 @@
       "description": "End-to-end outsourcing for large or complex projects with full BIM coordination.",
       "features": {
         "1": "All services included",
-        "2": "Unlimited revisions",
+        "2": "Revision handling agreed per project",
         "3": "Full BIM coordination & clash detection",
         "4": "On-demand video meetings",
         "5": "Weekly progress reports"
@@ -305,9 +291,9 @@
   },
   "about": {
     "title": "About SCDC",
-    "intro1": "SCDC (Steel Construction Drawing Consultancy) is a Nepal-based structural engineering firm specializing in steel shop drawings, structural drawing support, and BIM services for the Japanese construction market and international clients.",
-    "intro2": "We were founded with a clear mission: to bridge the gap between design intent and fabrication reality through precise, JASS 6-compliant drawings and BIM-powered workflows.",
-    "intro3": "Our founder has 5+ years of hands-on experience working in a leading Tokyo steel construction firm as Section Head — specialising in Tekla Structures detailing, BIM coordination, and Japanese-language project management. SCDC operates with a clear principle: we provide drawing support, while design responsibility always rests with the licensed engineer.",
+    "intro1": "Shree Chhatradevi Design & Consultants (S.C.D.C.) is a Nepal-based engineering production partner specializing in steel shop drawings, structural drawing support, and BIM modelling for the Japanese construction market and international clients.",
+    "intro2": "Our aim is to help fabricators and engineering companies expand their drawing-production capacity with a team that understands how shop drawings are used in fabrication and on site.",
+    "intro3": "SCDC operates on a clear principle: we provide drawing and modelling support, while engineering decisions and final approval always rest with the client's responsible engineer.",
     "valuesTitle": "Core Values",
     "values": {
       "1": {
@@ -320,7 +306,7 @@
       },
       "3": {
         "title": "Technical Excellence",
-        "desc": "JASS 6 expertise and BIM mastery, continuously sharpened."
+        "desc": "We keep building our knowledge of steel detailing practice and BIM tools."
       },
       "4": {
         "title": "Client-Focused",
@@ -359,7 +345,7 @@
       "country": "Country",
       "service": "Service Interested In",
       "message": "Project Details",
-      "file": "Attach Drawing (optional)",
+      "fileNote": "To share drawings, please send this form first. We will reply with a way to transfer your files, or you can email them directly to info.scdcnepal@gmail.com.",
       "submit": "Send Inquiry",
       "submitting": "Sending…",
       "optional": "Optional",
@@ -406,20 +392,20 @@
       "workflow": "Workflow",
       "contact": "Contact Us"
     },
-    "rights": "© 2026 SCDC. All Rights Reserved."
+    "rights": "© 2026 Shree Chhatradevi Design & Consultants (S.C.D.C.). All Rights Reserved."
   },
   "meta": {
     "home": {
       "title": "Steel Shop Drawing Outsourcing & BIM Services | SCDC Design Partner",
-      "description": "JASS 6-compliant steel shop drawings, structural drawing support and BIM services by SCDC. Trusted by clients in Japan, Australia, Europe, and the USA."
+      "description": "Steel shop drawings, structural drawing support and BIM modelling for fabricators and engineering companies, produced by SCDC's team in Nepal."
     },
     "services": {
       "title": "Steel Detailing & BIM Services | SCDC",
-      "description": "Steel shop drawing outsourcing, structural drawing support, and BIM modeling services — JASS 6 compliant and built for the Japanese market."
+      "description": "Steel shop drawing outsourcing, structural drawing support, and BIM modelling services for the Japanese market and international clients."
     },
     "shopDrawings": {
-      "title": "Steel Shop Drawing Outsourcing — JASS 6 Compliant | SCDC",
-      "description": "Complete steel shop drawing outsourcing: general arrangement, detail and single-part drawings, bolt & weld lists, and erection drawings — JASS 6 compliant."
+      "title": "Steel Shop Drawing Services for Fabricators | SCDC",
+      "description": "Steel shop drawing outsourcing: general arrangement, detail and single-part drawings, bolt & weld lists, and erection drawings, prepared to your standards."
     },
     "structuralDrawings": {
       "title": "Structural Drawing Support & Tracing | SCDC",
@@ -430,12 +416,12 @@
       "description": "BIM steel detailing and coordination with Tekla Structures, Revit, AutoCAD and Navisworks. Clash-free models that bridge design and fabrication."
     },
     "whyScdc": {
-      "title": "Why Choose SCDC — JASS 6 Expertise & BIM Know-How",
-      "description": "Four reasons leading firms choose SCDC: JASS 6 compliance, deep technical expertise, connection engineering support, and BIM-powered construction understanding."
+      "title": "Why Choose SCDC — Steel Detailing & BIM Support",
+      "description": "How SCDC works: drawings prepared to your standards, practical detailing knowledge, support for the responsible engineer, and an understanding of fabrication and erection."
     },
     "portfolio": {
       "title": "Project Portfolio — Steel & BIM | SCDC",
-      "description": "30+ projects across S造, RC造, 木造 and SRC造 structures: warehouses, offices, hotels, data centers and more. Steel shop drawings, structural drawings and BIM."
+      "description": "Examples of steel, RC and SRC building projects SCDC has supported with shop drawings, structural drawings and BIM modelling."
     },
     "plans": {
       "title": "Service Plans & Pricing | SCDC",
@@ -446,8 +432,8 @@
       "description": "SCDC's structured 9-step process: inquiry, document review, proposal, NDA, production, QC, client review, delivery and after-support."
     },
     "about": {
-      "title": "About SCDC — Structural Engineering Firm in Nepal",
-      "description": "SCDC is a Nepal-based structural engineering firm serving Japan, Australia, Europe and the USA with steel shop drawings, structural drawings and BIM services."
+      "title": "About SCDC Design Partner — Nepal",
+      "description": "SCDC is a Nepal-based engineering production partner providing steel shop drawings, structural drawing support and BIM modelling for Japan and international clients."
     },
     "contact": {
       "title": "Contact SCDC — Steel Drawing Outsourcing Inquiry",

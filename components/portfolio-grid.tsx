@@ -7,7 +7,7 @@ import { projects, structureLabels, type StructureType } from '@/lib/projects';
 import { ProjectCard } from '@/components/project-card';
 import { cn } from '@/lib/utils';
 
-const filters: (StructureType | 'all')[] = ['all', 'S', 'RC', 'W', 'SRC'];
+const filters: (StructureType | 'all')[] = ['all', 'S', 'RC', 'SRC'];
 
 export function PortfolioGrid() {
   const t = useTranslations('portfolio');

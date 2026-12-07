@@ -4,16 +4,17 @@ export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: site.legalName,
-    alternateName: 'S.C.D.C エンジニアリングファーム',
+    name: site.name,
+    legalName: site.legalName,
+    alternateName: ['S.C.D.C.', 'SCDC'],
     url: site.url,
     logo: `${site.url}/scdc-logo.png`,
     email: site.email,
     address: { '@type': 'PostalAddress', addressCountry: 'NP' },
     areaServed: ['JP', 'AU', 'US', 'EU'],
-    sameAs: [site.linkedin],
+    // sameAs intentionally omitted until SCDC's real LinkedIn URL is confirmed.
     description:
-      'Nepal-based structural engineering firm delivering JASS 6-compliant steel shop drawings, structural drawing support, and BIM services.',
+      'Nepal-based engineering production partner providing steel shop drawings, Tekla Structures modelling, and structural drawing support for fabricators and engineering companies.',
   };
 }
 
@@ -30,7 +31,7 @@ export function serviceSchema(input: {
     name: input.name,
     description: input.description,
     url: `${site.url}/${input.locale}${input.path}`,
-    provider: { '@type': 'Organization', name: site.legalName, url: site.url },
+    provider: { '@type': 'Organization', name: site.name, url: site.url },
     areaServed: ['JP', 'AU', 'US', 'EU'],
   };
 }

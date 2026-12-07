@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { Linkedin, Mail, Globe } from 'lucide-react';
+import { Mail, Globe } from 'lucide-react';
 import { Link } from '@/navigation';
 import { site } from '@/lib/site';
 
@@ -105,17 +105,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+        <div className="mt-14 border-t border-white/10 pt-8">
           <p className="text-xs text-white/50">{t('rights')}</p>
-          <a
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="SCDC on LinkedIn"
-            className="rounded-full bg-white/10 p-2 transition-colors hover:bg-teal"
-          >
-            <Linkedin className="h-4 w-4" aria-hidden="true" />
-          </a>
         </div>
       </div>
     </footer>

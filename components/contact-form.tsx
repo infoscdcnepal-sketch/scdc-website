@@ -130,19 +130,12 @@ export function ContactForm() {
         {fieldError('message')}
       </div>
 
-      <div>
-        <Label htmlFor="file" className="inline-flex items-center gap-2">
-          <Paperclip className="h-4 w-4 text-teal" aria-hidden="true" />
-          {t('file')}
-        </Label>
-        <Input
-          id="file"
-          name="file"
-          type="file"
-          accept=".pdf,.dwg,.dxf,.zip,.png,.jpg"
-          className="h-auto cursor-pointer py-2 file:mr-4 file:rounded-full file:border-0 file:bg-teal-light file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-accent"
-        />
-      </div>
+      {/* File upload removed: the previous input was never transmitted to the API.
+          Drawings are shared after first contact (see fileNote). */}
+      <p className="flex items-start gap-2 rounded-lg border border-gray-200 bg-white p-4 text-sm text-ink-muted">
+        <Paperclip className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+        <span>{t('fileNote')}</span>
+      </p>
 
       <Button type="submit" disabled={status === 'submitting'} className="w-full sm:w-auto">
         {status === 'submitting' ? t('submitting') : t('submit')}
