@@ -5,7 +5,7 @@ import { usePathname, useRouter } from '@/navigation';
 import { cn } from '@/lib/utils';
 
 /** EN | 日本語 toggle. Switches the locale prefix while keeping the current path. */
-export function LanguageToggle({ onDark = false }: { onDark?: boolean }) {
+export function LanguageToggle() {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -14,18 +14,13 @@ export function LanguageToggle({ onDark = false }: { onDark?: boolean }) {
     if (next !== locale) router.replace(pathname, { locale: next });
   };
 
-  const base = 'px-2 py-1 text-sm font-semibold transition-colors';
-  const active = onDark ? 'text-white' : 'text-navy';
-  const inactive = onDark
-    ? 'text-white/50 hover:text-white'
-    : 'text-gray-400 hover:text-navy';
+  const base = 'flex h-9 items-center px-3 text-sm font-medium transition-colors';
+  const active = 'bg-surface text-ink';
+  const inactive = 'text-ink-muted hover:text-ink';
 
   return (
     <div
-      className={cn(
-        'flex items-center rounded-full border px-1',
-        onDark ? 'border-white/30' : 'border-gray-300'
-      )}
+      className="flex items-center overflow-hidden rounded border border-line"
       role="group"
       aria-label="Language"
     >
@@ -38,13 +33,10 @@ export function LanguageToggle({ onDark = false }: { onDark?: boolean }) {
       >
         EN
       </button>
-      <span className={onDark ? 'text-white/30' : 'text-gray-300'} aria-hidden="true">
-        |
-      </span>
       <button
         type="button"
         onClick={() => switchTo('ja')}
-        className={cn(base, locale === 'ja' ? active : inactive)}
+        className={cn(base, 'border-l border-line', locale === 'ja' ? active : inactive)}
         aria-pressed={locale === 'ja'}
         lang="ja"
       >

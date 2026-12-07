@@ -7,7 +7,7 @@ import { projects, structureLabels, type StructureType } from '@/lib/projects';
 import { ProjectCard } from '@/components/project-card';
 import { cn } from '@/lib/utils';
 
-const filters: (StructureType | 'all')[] = ['all', 'S', 'RC', 'W', 'SRC'];
+const filters: (StructureType | 'all')[] = ['all', 'S', 'RC', 'SRC'];
 
 export function PortfolioGrid() {
   const t = useTranslations('portfolio');
@@ -20,7 +20,7 @@ export function PortfolioGrid() {
     <div>
       {/* Filter tabs */}
       <div
-        className="mb-10 flex flex-wrap gap-3"
+        className="mb-10 flex flex-wrap gap-2"
         role="tablist"
         aria-label={t('title')}
       >
@@ -32,10 +32,10 @@ export function PortfolioGrid() {
             aria-selected={active === filter}
             onClick={() => setActive(filter)}
             className={cn(
-              'rounded-full border px-5 py-2 text-sm font-semibold transition-all',
+              'flex h-11 items-center rounded border px-5 text-[15px] font-medium transition-colors',
               active === filter
-                ? 'border-navy bg-navy text-white shadow-sm'
-                : 'border-gray-300 bg-white text-ink-muted hover:border-navy hover:text-navy'
+                ? 'border-ink bg-ink text-white'
+                : 'border-line bg-white text-ink-muted hover:border-ink hover:text-ink'
             )}
           >
             {filter === 'all' ? t('filterAll') : structureLabels[filter]}
@@ -44,7 +44,7 @@ export function PortfolioGrid() {
       </div>
 
       {/* Card grid */}
-      <motion.div layout className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visible.map((project) => (
             <motion.div
@@ -61,7 +61,7 @@ export function PortfolioGrid() {
         </AnimatePresence>
       </motion.div>
 
-      <p className="mt-12 text-center text-sm italic text-ink-muted">
+      <p className="mt-12 text-sm text-ink-muted">
         {t('note')}
       </p>
     </div>

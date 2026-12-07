@@ -45,19 +45,19 @@ function WorkflowContent() {
 
   return (
     <>
-      <section className="bg-hero-gradient pb-20 pt-44 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="page-hero">
+        <div className="wrap">
           <FadeIn>
-            <h1 className="font-heading text-4xl font-bold uppercase tracking-wide sm:text-5xl">
+            <h1 className="t-h1-page max-w-4xl">
               {t('title')}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-white/80">{t('subtitle')}</p>
+            <p className="t-lead mt-5 max-w-2xl">{t('subtitle')}</p>
           </FadeIn>
         </div>
       </section>
 
       <Section>
-        <ol className="mx-auto flex max-w-xl flex-col">
+        <ol className="max-w-3xl border-t border-line">
           {Array.from({ length: 9 }, (_, i) => i + 1).map((i) => (
             <WorkflowStep key={i} index={i} isLast={i === 9} />
           ))}

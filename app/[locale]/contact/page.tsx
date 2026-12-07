@@ -47,13 +47,13 @@ function ContactContent() {
 
   return (
     <>
-      <section className="bg-hero-gradient pb-20 pt-44 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="page-hero">
+        <div className="wrap">
           <FadeIn>
-            <h1 className="font-heading text-4xl font-bold uppercase tracking-wide sm:text-5xl">
+            <h1 className="t-h1-page max-w-4xl">
               {t('title')}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-white/80">{t('subtitle')}</p>
+            <p className="t-lead mt-5 max-w-2xl">{t('subtitle')}</p>
           </FadeIn>
         </div>
       </section>
@@ -62,15 +62,15 @@ function ContactContent() {
         <div className="grid items-start gap-12 lg:grid-cols-3">
           {/* Form */}
           <FadeIn className="lg:col-span-2">
-            <div className="rounded-2xl bg-white p-8 shadow-card sm:p-10">
+            <div className="rounded-md bg-white p-8 border border-line sm:p-10">
               <ContactForm />
             </div>
           </FadeIn>
 
           {/* Details card */}
           <FadeIn delay={0.15}>
-            <aside className="rounded-2xl bg-navy p-8 text-white shadow-card">
-              <h2 className="font-heading text-2xl font-bold uppercase tracking-wide">
+            <aside className="rounded-md bg-navy-deep p-8 text-white">
+              <h2 className="text-2xl text-white">
                 {t('detailsTitle')}
               </h2>
               <ul className="mt-7 space-y-5 text-sm">
@@ -105,7 +105,7 @@ function ContactContent() {
                     <p className="text-white/70">{t('locationValue')}</p>
                   </div>
                 </li>
-                <li className="flex items-start gap-3 rounded-xl bg-white/10 p-4">
+                <li className="flex items-start gap-3 rounded bg-white/10 p-4">
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
                   <p className="text-white/85">{t('responsepromise')}</p>
                 </li>

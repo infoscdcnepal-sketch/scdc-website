@@ -1,6 +1,6 @@
 # SCDC — Bilingual Website (EN / 日本語)
 
-Production-ready Next.js 14 website for **SCDC (Steel Construction Drawing Consultancy / S.C.D.C エンジニアリングファーム)** — steel shop drawings (JASS 6 compliant), structural drawing support, and BIM modeling services from Nepal for clients in Japan, Australia, Europe, and the USA.
+Production-ready Next.js 14 website for **Shree Chhatradevi Design & Consultants (S.C.D.C.)** — steel shop drawings (JASS 6 compliant), structural drawing support, and BIM modeling services from Nepal for clients in Japan, Australia, Europe, and the USA.
 
 ## Tech stack
 

@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Section } from '@/components/section';
 import { FadeIn } from '@/components/fade-in';
 import { ServiceCard } from '@/components/service-card';
+import { AutomationCard } from '@/components/automation-card';
 import { JsonLd, breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 
@@ -41,18 +42,18 @@ function ServicesContent({ locale }: { locale: string }) {
           { name: 'Services', path: '/services' },
         ])}
       />
-      <section className="bg-hero-gradient pb-20 pt-44 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="page-hero">
+        <div className="wrap">
           <FadeIn>
-            <h1 className="font-heading text-4xl font-bold uppercase tracking-wide sm:text-5xl">
+            <h1 className="t-h1-page max-w-4xl">
               {t('indexTitle')}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-white/80">{t('indexSubtitle')}</p>
+            <p className="t-lead mt-5 max-w-2xl">{t('indexSubtitle')}</p>
           </FadeIn>
         </div>
       </section>
       <Section>
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-3">
           <FadeIn delay={0}>
             <ServiceCard service="shopDrawings" />
           </FadeIn>
@@ -62,6 +63,9 @@ function ServicesContent({ locale }: { locale: string }) {
           <FadeIn delay={0.2}>
             <ServiceCard service="bimSupport" />
           </FadeIn>
+        </div>
+        <div className="mt-6">
+          <AutomationCard />
         </div>
       </Section>
     </>

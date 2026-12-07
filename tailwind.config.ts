@@ -1,5 +1,10 @@
 import type { Config } from 'tailwindcss';
 
+/**
+ * SCDC design system.
+ * One ink, one accent, three grounds, one radius family (4 / 6 / 8),
+ * hairlines instead of shadows. Keep additions inside these tokens.
+ */
 const config: Config = {
   content: [
     './app/**/*.{ts,tsx}',
@@ -13,45 +18,34 @@ const config: Config = {
           dark: '#143C57',
           deep: '#0E2A3E',
         },
-        teal: {
-          DEFAULT: '#2DB389',
-          light: '#E6F5F0',
-        },
+        // The single accent. `teal` is kept as an alias so older class names
+        // resolve to the same colour instead of a second green.
         accent: {
-          DEFAULT: '#1A9E6E',
-          hover: '#157E58',
+          DEFAULT: '#157E58',
+          hover: '#0F6646',
         },
-        surface: '#F4F6F4',
+        teal: {
+          DEFAULT: '#157E58',
+          light: '#EEF3F1',
+        },
+        surface: '#F5F6F7',
+        line: '#D9DEE3',
         ink: {
-          DEFAULT: '#1A1A1A',
-          muted: '#4B5563',
+          DEFAULT: '#16212B',
+          muted: '#51606E',
         },
       },
       fontFamily: {
-        heading: ['var(--font-barlow)', 'var(--font-noto-jp)', 'sans-serif'],
-        body: ['var(--font-inter)', 'var(--font-noto-jp)', 'sans-serif'],
+        heading: ['var(--font-plex)', 'var(--font-plex-jp)', 'system-ui', 'sans-serif'],
+        body: ['var(--font-plex)', 'var(--font-plex-jp)', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
         '7xl': '80rem',
       },
-      backgroundImage: {
-        'hero-gradient':
-          'linear-gradient(135deg, #0E2A3E 0%, #1B4F72 55%, #15725C 100%)',
-        'dark-gradient':
-          'linear-gradient(120deg, #0E2A3E 0%, #1B4F72 100%)',
-      },
-      keyframes: {
-        'grid-pan': {
-          '0%': { backgroundPosition: '0 0' },
-          '100%': { backgroundPosition: '48px 48px' },
-        },
-      },
-      animation: {
-        'grid-pan': 'grid-pan 14s linear infinite',
-      },
-      boxShadow: {
-        card: '0 4px 16px -4px rgb(27 79 114 / 0.12)',
-        'card-hover': '0 12px 32px -8px rgb(27 79 114 / 0.22)',
+      borderRadius: {
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
       },
     },
   },

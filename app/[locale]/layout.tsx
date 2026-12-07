@@ -6,7 +6,7 @@ import {
   getTranslations,
   unstable_setRequestLocale,
 } from 'next-intl/server';
-import { Barlow_Condensed, Inter, Noto_Sans_JP } from 'next/font/google';
+import { IBM_Plex_Sans, IBM_Plex_Sans_JP } from 'next/font/google';
 import { locales, type Locale } from '@/i18n';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
@@ -14,24 +14,20 @@ import { JsonLd, organizationSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import '../globals.css';
 
-const barlow = Barlow_Condensed({
+// One family for the whole site: IBM Plex Sans, with its Japanese companion.
+const plex = IBM_Plex_Sans({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-barlow',
+  weight: ['400', '500', '600'],
+  variable: '--font-plex',
   display: 'swap',
 });
 
-const inter = Inter({
+const plexJp = IBM_Plex_Sans_JP({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-jp',
   display: 'swap',
-});
-
-const notoJp = Noto_Sans_JP({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '700'],
-  variable: '--font-noto-jp',
-  display: 'swap',
+  preload: false,
 });
 
 export function generateStaticParams() {
@@ -65,7 +61,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${barlow.variable} ${inter.variable} ${notoJp.variable}`}>
+    <html lang={locale} className={`${plex.variable} ${plexJp.variable}`}>
       <body>
         <JsonLd data={organizationSchema()} />
         <NextIntlClientProvider messages={messages}>

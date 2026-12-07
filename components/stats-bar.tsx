@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl';
-import { FadeIn } from '@/components/fade-in';
 
 const stats = [
   { value: 'projectsValue', label: 'projects' },
@@ -8,23 +7,20 @@ const stats = [
   { value: 'responseValue', label: 'response' },
 ] as const;
 
+/** Four facts in one row: a hairline above each, no boxes. */
 export function StatsBar() {
   const t = useTranslations('stats');
 
   return (
-    <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-      {stats.map((stat, i) => (
-        <FadeIn key={stat.label} delay={i * 0.08}>
-          <div className="rounded-2xl bg-white p-6 text-center shadow-card">
-            <p className="font-heading text-3xl font-bold text-navy sm:text-4xl">
-              {t(stat.value)}
-            </p>
-            <p className="mt-1 text-sm font-medium text-ink-muted">
-              {t(stat.label)}
-            </p>
-          </div>
-        </FadeIn>
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div key={stat.label} className="border-t border-ink/20 pt-4">
+          <dd className="text-[1.75rem] font-medium leading-tight tracking-tight text-ink">
+            {t(stat.value)}
+          </dd>
+          <dt className="mt-1 text-sm text-ink-muted">{t(stat.label)}</dt>
+        </div>
       ))}
-    </div>
+    </dl>
   );
 }

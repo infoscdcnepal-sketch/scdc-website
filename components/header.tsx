@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import { Link, usePathname } from '@/navigation';
@@ -17,47 +16,35 @@ const navItems = [
   { key: 'contact', href: '/contact' },
 ] as const;
 
+/**
+ * Fixed, opaque header with a hairline. It looks the same at every scroll
+ * depth: no transparency, blur, shrink or colour flip.
+ */
 export function Header() {
   const t = useTranslations();
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
 
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled ? 'bg-white/85 shadow-sm backdrop-blur-md' : 'bg-white/0'
-      )}
-    >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-8">
-
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white">
+      <div className="wrap flex h-[var(--nav)] items-center justify-between gap-6">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3" aria-label="SCDC — Home">
           <Image
             src="/scdc-logo.png"
-            alt="SCDC Logo"
-            width={44}
-            height={44}
-            className="h-11 w-11 object-contain"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 object-contain"
             priority
           />
           <span className="leading-tight">
-            <span className={cn('block font-heading text-xl font-bold tracking-wide transition-colors', scrolled ? 'text-navy' : 'text-white')}>
-              SCDC
-            </span>
-            <span className={cn('block text-[10px] font-semibold tracking-[0.25em] transition-colors', scrolled ? 'text-ink-muted' : 'text-white/70')}>
+            <span className="block text-xl font-semibold tracking-tight text-ink">SCDC</span>
+            <span className="block text-[13px] text-ink-muted">
               {t('common.engineeringFirm')}
             </span>
           </span>
@@ -65,79 +52,68 @@ export function Header() {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
-          {navItems.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className={cn(
-                'text-base font-semibold transition-colors hover:text-accent',
-                scrolled
-                  ? (pathname.startsWith(item.href) ? 'text-accent' : 'text-ink')
-                  : (pathname.startsWith(item.href) ? 'text-accent' : 'text-white/90')
-              )}
-            >
-              {t(`nav.${item.key}`)}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            const current = pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.key}
+                href={item.href}
+                aria-current={current ? 'page' : undefined}
+                className={cn(
+                  'relative whitespace-nowrap py-2 text-[15px] font-medium transition-colors hover:text-ink',
+                  current
+                    ? 'text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-accent'
+                    : 'text-ink-muted'
+                )}
+              >
+                {t(`nav.${item.key}`)}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right cluster */}
-        <div className="hidden items-center gap-4 lg:flex">
-          <LanguageToggle onDark={!scrolled} />
-          <Link
-            href="/contact"
-            className="inline-flex h-11 items-center rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover"
-          >
+        <div className="flex items-center gap-3">
+          <div className="hidden lg:block">
+            <LanguageToggle />
+          </div>
+          <Link href="/contact" className="btn btn-primary hidden h-11 px-5 text-[15px] sm:inline-flex">
             {t('common.getQuote')}
           </Link>
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center rounded border border-ink/25 text-ink lg:hidden"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-
-        {/* Mobile hamburger */}
-        <button
-          type="button"
-          className={cn('rounded-lg p-2 lg:hidden', scrolled ? 'text-navy' : 'text-white')}
-          onClick={() => setMenuOpen((open) => !open)}
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
-        >
-          {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
       </div>
 
-      {/* Mobile slide-out drawer */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-gray-100 bg-white shadow-lg lg:hidden"
-            aria-label="Mobile"
-          >
-            <div className="space-y-1 px-4 py-4">
-              {navItems.map((item) => (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  className="block rounded-lg px-3 py-3 text-base font-semibold text-ink hover:bg-surface"
-                >
-                  {t(`nav.${item.key}`)}
-                </Link>
-              ))}
-              <div className="flex items-center justify-between gap-4 px-3 pt-4">
-                <LanguageToggle />
-                <Link
-                  href="/contact"
-                  className="inline-flex h-11 items-center rounded-full bg-accent px-6 text-sm font-semibold text-white"
-                >
-                  {t('common.getQuote')}
-                </Link>
-              </div>
+      {/* Mobile menu */}
+      {menuOpen && (
+        <nav className="border-t border-line bg-white lg:hidden" aria-label="Mobile">
+          <div className="wrap py-2">
+            {navItems.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                className="flex h-14 items-center border-b border-line text-lg font-medium text-ink"
+              >
+                {t(`nav.${item.key}`)}
+              </Link>
+            ))}
+            <div className="flex items-center justify-between gap-4 py-5">
+              <LanguageToggle />
+              <Link href="/contact" className="btn btn-primary h-11 px-5 text-[15px]">
+                {t('common.getQuote')}
+              </Link>
             </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

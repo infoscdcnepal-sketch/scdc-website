@@ -8,6 +8,7 @@ const routes = [
   "/services/shop-drawings",
   "/services/structural-drawings",
   "/services/bim-support",
+  "/services/automation",
   "/why-scdc",
   "/portfolio",
   "/service-plan",

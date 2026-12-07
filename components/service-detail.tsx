@@ -32,17 +32,16 @@ export function ServiceDetail({
   return (
     <>
       {/* Page hero */}
-      <section className="relative overflow-hidden bg-hero-gradient pb-24 pt-44 text-white">
-        <div className="blueprint-grid absolute inset-0 opacity-50" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="page-hero">
+        <div className="wrap">
           <FadeIn>
             {showJassBadge && (
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold backdrop-blur">
+              <span className="mb-5 inline-flex items-center gap-2 rounded border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink">
                 <ShieldCheck className="h-4 w-4 text-teal" aria-hidden="true" />
                 {t('jassBadge')}
               </span>
             )}
-            <h1 className="max-w-3xl font-heading text-4xl font-bold uppercase leading-tight tracking-wide sm:text-5xl">
+            <h1 className="t-h1-page max-w-4xl">
               {t(`${service}.title`)}
             </h1>
           </FadeIn>
@@ -57,7 +56,7 @@ export function ServiceDetail({
                 {t(`${service}.description`)}
               </p>
 
-              <h2 className="mt-10 font-heading text-2xl font-bold uppercase tracking-wide text-navy">
+              <h2 className="mt-10 text-2xl">
                 {listKind === 'deliverables' ? t('deliverablesTitle') : t('softwareTitle')}
               </h2>
 
@@ -86,7 +85,7 @@ export function ServiceDetail({
 
           {/* Real sample image */}
           <FadeIn delay={0.15}>
-            <figure className="overflow-hidden rounded-2xl shadow-card">
+            <figure className="overflow-hidden rounded-md border border-line">
               <Image
                 src={img.src}
                 alt={t(`${service}.imageAlt`)}
@@ -102,14 +101,14 @@ export function ServiceDetail({
       {/* CTA */}
       <Section className="pt-0">
         <FadeIn>
-          <div className="rounded-2xl bg-dark-gradient p-10 text-center text-white sm:p-14">
-            <h2 className="font-heading text-3xl font-bold uppercase tracking-wide">
+          <div className="rounded-md bg-navy-deep p-8 text-white sm:p-14">
+            <h2 className="t-h2 text-white">
               {t('ctaTitle')}
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-white/80">{t('ctaBody')}</p>
+            <p className="mt-4 max-w-xl text-lg text-white/80">{t('ctaBody')}</p>
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center rounded-full bg-accent px-9 py-3.5 font-semibold text-white shadow-md transition-all hover:bg-accent-hover"
+              className="btn btn-primary mt-8"
             >
               <ContactLabel />
             </Link>

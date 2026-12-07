@@ -53,33 +53,33 @@ function PlansContent() {
 
   return (
     <>
-      <section className="bg-hero-gradient pb-20 pt-44 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="page-hero">
+        <div className="wrap">
           <FadeIn>
-            <h1 className="font-heading text-4xl font-bold uppercase tracking-wide sm:text-5xl">
+            <h1 className="t-h1-page max-w-4xl">
               {t('title')}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-white/80">{t('subtitle')}</p>
+            <p className="t-lead mt-5 max-w-2xl">{t('subtitle')}</p>
           </FadeIn>
         </div>
       </section>
 
       <Section>
-        <div className="grid items-stretch gap-8 lg:grid-cols-3">
+        <div className="grid items-stretch gap-6 lg:grid-cols-3">
           {planDefs.map((plan, i) => (
             <FadeIn key={plan.key} delay={i * 0.1} className="h-full">
               <article
                 className={cn(
-                  'relative flex h-full flex-col rounded-2xl bg-white p-8 shadow-card transition-all duration-300 hover:scale-105 hover:shadow-card-hover',
-                  plan.highlighted && 'border-2 border-accent lg:-translate-y-3'
+                  'relative flex h-full flex-col rounded-md bg-white p-8 border border-line',
+                  plan.highlighted && 'border-accent ring-1 ring-accent'
                 )}
               >
                 {plan.highlighted && (
-                  <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
+                  <span className="mb-4 inline-flex w-fit rounded bg-accent px-2.5 py-1 text-[13px] font-medium text-white">
                     {t('mostPopular')}
                   </span>
                 )}
-                <h2 className="font-heading text-2xl font-bold uppercase tracking-wide text-navy">
+                <h2 className="text-2xl">
                   {t(`${plan.key}.name`)}
                 </h2>
                 <p className="mt-3 text-ink-muted">{t(`${plan.key}.description`)}</p>
@@ -99,10 +99,10 @@ function PlansContent() {
                 <Link
                   href="/contact"
                   className={cn(
-                    'mt-8 inline-flex items-center justify-center rounded-full px-7 py-3 font-semibold transition-all',
+                    'btn mt-8',
                     plan.highlighted
-                      ? 'bg-accent text-white hover:bg-accent-hover'
-                      : 'border-2 border-navy text-navy hover:bg-navy hover:text-white'
+                      ? 'btn-primary'
+                      : 'btn-secondary'
                   )}
                 >
                   {t('choosePlan')}
@@ -113,11 +113,11 @@ function PlansContent() {
         </div>
 
         <FadeIn>
-          <div className="mt-16 rounded-2xl bg-teal-light p-8 text-center">
-            <p className="text-lg font-medium text-navy">{t('consultation')}</p>
+          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-md bg-surface p-8 sm:flex-row sm:items-center">
+            <p className="text-lg font-medium text-ink">{t('consultation')}</p>
             <Link
               href="/contact"
-              className="mt-5 inline-flex items-center rounded-full bg-accent px-8 py-3 font-semibold text-white transition-all hover:bg-accent-hover"
+              className="btn btn-primary shrink-0"
             >
               {t('consultationCta')}
             </Link>
